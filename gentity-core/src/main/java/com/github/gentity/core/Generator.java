@@ -960,6 +960,9 @@ public class Generator {
 		JAnnotationUse toManyAnno;
 		if(otm.getKind().getFrom() == ONE) {
 			toManyAnno = childField.annotate(OneToOne.class);
+			if(fkCols.stream().noneMatch(mapping -> mapping.getChildColumn().isNullable())) {
+				toManyAnno.param("optional", false);
+			}
 		} else {
 			assert otm.getKind().getFrom() == MANY;
 			toManyAnno = childField.annotate(ManyToOne.class);

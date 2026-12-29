@@ -18,6 +18,7 @@ package com.github.gentity.test;
 import com.github.gentity.test.test1b_one_to_one.Companycar;
 import com.github.gentity.test.test1b_one_to_one.Desk;
 import com.github.gentity.test.test1b_one_to_one.Employee;
+import jakarta.persistence.OneToOne;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -26,6 +27,13 @@ import org.junit.Test;
  * @author upachler
  */
 public class Test1b_one_to_one extends AbstractGentityTest{
+
+	@Test
+	public void testOptionality() throws NoSuchFieldException {
+		Assert.assertFalse(Employee.class.getDeclaredField("desk").getAnnotation(OneToOne.class).optional());
+		Assert.assertTrue(Employee.class.getDeclaredField("companycar").getAnnotation(OneToOne.class).optional());
+		Assert.assertTrue(Desk.class.getDeclaredField("employee").getAnnotation(OneToOne.class).optional());
+	}
 	
 	@Test
 	public void test() {
